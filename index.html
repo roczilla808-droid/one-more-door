@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One More Door</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#152f31;font:16px/1.42 system-ui}
+main{max-width:1190px;margin:auto;padding:20px 4% 36px}
+header,.line,nav,.spread{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,small,th{font:bold 12px/1.45 monospace;letter-spacing:1.2px;text-transform:uppercase}
+header{border-bottom:2px solid;padding-bottom:10px}
+h1,h2,p{margin:0}h1{font:normal clamp(46px,6vw,82px)/1.12 Georgia;letter-spacing:-.065em;margin:14px 0 5px}
+h2{font:normal 29px Georgia;letter-spacing:-.035em}
+p{color:#425959}nav{margin:18px 0;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;background:transparent;border:1px solid #849792;padding:8px 14px;border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{background:#104e4c;color:white;border-color:#104e4c}
+button:hover,select:hover{outline:2px solid #629b94}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bd451e;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:4%;border-top:1px solid;padding-top:18px}
+section{min-width:0}
+#clock{font:bold 27px monospace}
+input{width:100%;accent-color:#116a65;cursor:pointer}
+#jump{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 18px}
+#jump button{font-size:14px;padding:5px 10px}
+#inspect{background:#113e3e;color:white;padding:20px 22px;border-radius:5px}
+#inspect p{color:#e1efeb;font-size:15px}
+#inspect small{color:#a8ded1}
+#inspect h2{margin:5px 0 8px}
+#path{position:relative;height:96px;margin:0 18px}
+#path i{position:absolute;top:44px;height:5px;background:#8edecb}
+#path i.bad{background:repeating-linear-gradient(90deg,#ff9770 0 7px,transparent 7px 11px)}
+#path span{position:absolute;transform:translateX(-50%);font:13px monospace;text-align:center;top:5px;white-space:nowrap}
+#path span:after{content:"";display:block;margin:5px auto;width:10px;height:10px;border:2px solid white;border-radius:100%;background:#116a65}
+#path span.closed:after{background:#c74a19;border-radius:0}
+#path em{position:absolute;top:60px;transform:translateX(-50%);font:bold 14px monospace}
+#result{font:normal 38px Georgia;letter-spacing:-.05em}
+#list button{width:100%;display:grid;grid-template-columns:108px 1fr 64px;align-items:center;gap:10px;font-size:14px;padding:6px 5px;border:0;border-bottom:1px solid #d7d8cc;text-align:left;border-radius:0}
+#list button[aria-pressed=true]{background:#e2ece5;color:inherit;box-shadow:inset 3px 0 #116a65}
+#list b{text-align:right;font: bold 14px monospace}
+.track{background:#e8e5db;position:relative;height:9px}
+.track i{display:block;height:100%;background:#10776b;transition:width .24s}
+.track i.over{background:#bf4a25}
+.track em{position:absolute;top:-4px;bottom:-4px;border-left:2px solid #162b2d}
+.legend{font-size:13px;margin:4px 0 8px}
+table{width:100%;text-align:right;border-collapse:collapse;margin:10px 0}
+td,th{border-bottom:1px solid #c4ccc4;padding:6px 3px}
+td:first-child,th:first-child{text-align:left}
+.win{background:#c8eadb;font-weight:bold}
+article{border-top:1px solid;margin-top:22px;padding-top:15px}
+article p,details{font-size:15px}summary{cursor:pointer;font-weight:bold}details{margin-top:18px}details p{margin-top:10px}
+@media(max-width:800px){.grid{display:block}section+section{margin-top:20px}header,small,th{font-size:10px}#inspect{padding:14px}#path span{font-size:11px;top:9px}button,select{padding:7px 9px}#jump button{padding:6px}#list button{padding:10px 6px}.spread{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:480px){#path.compact span:first-of-type,#path.compact span:last-of-type{font-size:0;top:36px}#path.compact span:first-of-type:after,#path.compact span:last-of-type:after{margin-top:0}}
+</style>
+<main>
+<header><span>Public access study &nbsp; / &nbsp; 01</span><span>Fictional town · 12 walks</span></header>
+<h1>One More Door</h1>
+<p>You can fund one public restroom. Which building puts more round trips within reach?</p>
+<nav><div id="sites" role="group" aria-label="Fund a restroom"><button>Neither</button> <button>Library</button> <button>Station</button></div>
+<label>Max gap between restrooms <select id="limit"></select></label></nav>
+<div class="grid">
+<section>
+<div class="line"><label for="start">Leave home at</label><output id="clock"></output></div>
+<input id="start" type="range" min="720" max="1110" value="1053">
+<div id="jump"><button data-t="720">Noon</button><button data-t="1053">5:33 PM</button><button data-t="1054">5:34 PM</button><button data-t="1080">6 PM</button></div>
+<div id="inspect" aria-live="polite"><small id="route"></small><h2 id="verdict"></h2><div id="path" aria-hidden="true"></div><p id="why"></p></div>
+<article>
+<h2>Which door wins?</h2>
+<p>Compare fixed departures at noon and 6 PM.</p>
+<table><thead><tr><th>Site</th><th>Noon</th><th>6 PM</th><th>Total /24</th><th>Lower /12</th></tr></thead><tbody id="table"></tbody></table>
+<p id="choice"></p>
+</article>
+</section>
+<section>
+<div class="spread"><h2>Longest gaps</h2><span id="result" aria-live="polite"></span></div>
+<p class="legend">Select any walk. The black line marks your limit in minutes.</p>
+<div id="list"></div>
+<details open><summary>How the walk works</summary><p>Each walk starts and ends at home, with a restroom available there. Walk straight back at the destination. Only the funded site can provide a stop along the way. The library closes at 6 PM sharp (closed at 6:00). The station stays open.</p><p>All times are PM. No queues, detours or time inside. The gap is a personal preference. This example uses invented routes and hours.</p></details>
+</section></div></main>
+<script src="model.js"></script><script src="app.js"></script></html>
+
+

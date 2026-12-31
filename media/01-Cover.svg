@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect width="1600" height="900" fill="#faf7ef"/>
+<rect x="85" y="115" width="100" height="14" fill="#bf4a25"/>
+<g font-family="Georgia" font-weight="bold" fill="#113e3e">
+<text x="85" y="300" font-size="144" fill="#113e3e">One More</text>
+<text x="85" y="470" font-size="180" fill="#113e3e">Door<tspan fill="#bf4a25">.</tspan></text>
+</g>
+<g font-family="Arial" font-weight="bold" fill="#113e3e">
+<text x="88" y="565" font-size="40" fill="#113e3e">One public restroom. Twelve walks.</text>
+<rect x="85" y="700" width="730" height="115" fill="#bf4a25"/>
+<text x="450" y="772" font-size="44" text-anchor="middle" fill="#faf7ef">Which door would you open?</text>
+</g>
+<g fill="#10776b">
+<circle cx="100" cy="630" r="13"/>
+<circle cx="145" cy="630" r="13"/>
+<circle cx="190" cy="630" r="13"/>
+<circle cx="235" cy="630" r="13"/>
+<circle cx="280" cy="630" r="13"/>
+<circle cx="325" cy="630" r="13"/>
+<circle cx="370" cy="630" r="13"/>
+<circle cx="415" cy="630" r="13"/>
+<circle cx="460" cy="630" r="13"/>
+<circle cx="505" cy="630" r="13"/>
+<circle cx="550" cy="630" r="13"/>
+<circle cx="595" cy="630" r="13" fill="#bf4a25"/>
+</g>
+<rect x="885" y="85" width="630" height="730" fill="#113e3e"/>
+<rect x="885" y="705" width="630" height="110" fill="#10776b"/>
+<rect x="1025" y="150" width="390" height="555" fill="#faf7ef"/>
+<rect x="1050" y="175" width="340" height="530" fill="#f3dfb8"/>
+<rect x="1050" y="630" width="340" height="75" fill="#d9c9a5"/>
+<rect x="1225" y="360" width="120" height="270" fill="#113e3e"/>
+<rect x="1237" y="372" width="96" height="258" fill="#10776b"/>
+<circle cx="1315" cy="505" r="8" fill="#faf7ef"/>
+<polygon points="1250,630 1320,630 1370,705 1485,815 1060,815 1215,705" fill="#bf4a25"/>
+<path d="M1285 650 L1283 705 L1270 815" fill="none" stroke="#faf7ef" stroke-width="10" stroke-dasharray="20 22"/>
+<polygon points="1050,175 1190,235 1190,785 1050,705" fill="#10776b" stroke="#faf7ef" stroke-width="10" stroke-linejoin="round"/>
+<polygon points="1075,238 1163,276 1163,450 1075,426" fill="none" stroke="#113e3e" stroke-width="9"/>
+<polygon points="1075,480 1163,505 1163,720 1075,673" fill="none" stroke="#113e3e" stroke-width="9"/>
+<circle cx="1163" cy="482" r="15" fill="#bf4a25" stroke="#faf7ef" stroke-width="5"/>
+</svg>

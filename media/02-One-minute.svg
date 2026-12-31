@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect width="1600" height="900" fill="#faf7ef"/>
+<text x="85" y="108" font-family="Arial" font-size="22" font-weight="bold" letter-spacing="2" fill="#10776b">One More Door</text>
+<text x="1515" y="108" font-family="Arial" font-size="20" font-weight="bold" text-anchor="end" fill="#113e3e">Fictional example</text>
+<line x1="85" y1="126" x2="1515" y2="126" stroke="#113e3e" stroke-width="2"/>
+<text x="85" y="214" font-family="Georgia" font-size="84" font-weight="bold" fill="#113e3e">One minute later</text>
+<rect x="1335" y="152" width="180" height="62" rx="31" fill="#bf4a25"/>
+<text x="1425" y="193" font-family="Arial" font-size="28" font-weight="bold" text-anchor="middle" fill="#faf7ef">+1 MIN</text>
+<text x="85" y="256" font-family="Arial" font-size="28" fill="#10776b">Market walk via library</text>
+<rect x="85" y="282" width="685" height="418" rx="14" fill="#113e3e"/>
+<text x="125" y="342" font-family="Arial" font-size="26" font-weight="bold" fill="#faf7ef">Leave 5:33 PM</text>
+<text x="125" y="384" font-family="Arial" font-size="22" fill="#faf7ef" opacity="0.88">Return past door</text>
+<text x="125" y="450" font-family="Georgia" font-size="64" font-weight="bold" fill="#faf7ef">5:59 PM</text>
+<rect x="125" y="476" width="142" height="46" rx="23" fill="#10776b"/>
+<text x="196" y="508" font-family="Arial" font-size="24" font-weight="bold" text-anchor="middle" fill="#faf7ef">OPEN</text>
+<line x1="125" y1="552" x2="452" y2="552" stroke="#10776b" stroke-width="3"/>
+<text x="125" y="592" font-family="Arial" font-size="20" font-weight="bold" letter-spacing="2" fill="#faf7ef">LONGEST GAP</text>
+<text x="125" y="666" font-family="Georgia" font-size="74" font-weight="bold" fill="#faf7ef">16 min</text>
+<rect x="520" y="350" width="196" height="300" rx="6" fill="#faf7ef"/>
+<polygon points="716,350 618,392 618,618 716,650" fill="#10776b"/>
+<polygon points="628,408 702,378 702,494 628,504" fill="none" stroke="#faf7ef" stroke-width="3"/>
+<polygon points="628,520 702,512 702,624 628,602" fill="none" stroke="#faf7ef" stroke-width="3"/>
+<circle cx="634" cy="512" r="7" fill="#faf7ef"/>
+<rect x="496" y="650" width="244" height="12" rx="4" fill="#10776b"/>
+<polygon points="786,472 818,491 786,510" fill="#113e3e"/>
+<rect x="830" y="282" width="685" height="418" rx="14" fill="#bf4a25"/>
+<text x="870" y="342" font-family="Arial" font-size="26" font-weight="bold" fill="#faf7ef">Leave 5:34 PM</text>
+<text x="870" y="384" font-family="Arial" font-size="22" fill="#faf7ef" opacity="0.88">Return past door</text>
+<text x="870" y="450" font-family="Georgia" font-size="64" font-weight="bold" fill="#faf7ef">6:00 PM</text>
+<rect x="870" y="476" width="170" height="46" rx="23" fill="#113e3e"/>
+<text x="955" y="508" font-family="Arial" font-size="24" font-weight="bold" text-anchor="middle" fill="#faf7ef">CLOSED</text>
+<line x1="870" y1="552" x2="1197" y2="552" stroke="#faf7ef" stroke-width="3" opacity="0.5"/>
+<text x="870" y="592" font-family="Arial" font-size="20" font-weight="bold" letter-spacing="2" fill="#faf7ef">LONGEST GAP</text>
+<text x="870" y="666" font-family="Georgia" font-size="74" font-weight="bold" fill="#faf7ef">26 min</text>
+<rect x="1265" y="350" width="196" height="300" rx="6" fill="#113e3e"/>
+<rect x="1293" y="378" width="140" height="104" rx="4" fill="none" stroke="#faf7ef" stroke-width="4"/>
+<rect x="1293" y="516" width="140" height="106" rx="4" fill="none" stroke="#faf7ef" stroke-width="4"/>
+<rect x="1275" y="493" width="176" height="12" rx="6" fill="#faf7ef"/>
+<path d="M1349 491v-16a14 14 0 0 1 28 0v16" fill="none" stroke="#faf7ef" stroke-width="7"/>
+<rect x="1339" y="489" width="48" height="42" rx="6" fill="#faf7ef"/>
+<circle cx="1363" cy="507" r="5" fill="#113e3e"/>
+<rect x="1360" y="510" width="6" height="12" fill="#113e3e"/>
+<rect x="1241" y="650" width="244" height="12" rx="4" fill="#113e3e"/>
+<text x="85" y="742" font-family="Arial" font-size="16" font-weight="bold" letter-spacing="2" fill="#113e3e">LONGEST GAP COMPARISON</text>
+<line x1="661" y1="752" x2="661" y2="815" stroke="#113e3e" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="85" y="756" width="576" height="22" rx="4" fill="#10776b"/>
+<text x="676" y="774" font-family="Arial" font-size="18" font-weight="bold" fill="#10776b">16 min</text>
+<rect x="85" y="790" width="936" height="22" rx="4" fill="#bf4a25"/>
+<text x="1036" y="808" font-family="Arial" font-size="18" font-weight="bold" fill="#bf4a25">26 min (+10 min)</text>
+<text x="1515" y="808" font-family="Arial" font-size="16" text-anchor="end" fill="#113e3e">Fictional public restroom planning simulator</text>
+</svg>

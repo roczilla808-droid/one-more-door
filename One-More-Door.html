@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One More Door</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#152f31;font:16px/1.42 system-ui}
+main{max-width:1190px;margin:auto;padding:20px 4% 36px}
+header,.line,nav,.spread{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,small,th{font:bold 12px/1.45 monospace;letter-spacing:1.2px;text-transform:uppercase}
+header{border-bottom:2px solid;padding-bottom:10px}
+h1,h2,p{margin:0}h1{font:normal clamp(46px,6vw,82px)/1.12 Georgia;letter-spacing:-.065em;margin:14px 0 5px}
+h2{font:normal 29px Georgia;letter-spacing:-.035em}
+p{color:#425959}nav{margin:18px 0;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;background:transparent;border:1px solid #849792;padding:8px 14px;border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{background:#104e4c;color:white;border-color:#104e4c}
+button:hover,select:hover{outline:2px solid #629b94}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bd451e;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:4%;border-top:1px solid;padding-top:18px}
+section{min-width:0}
+#clock{font:bold 27px monospace}
+input{width:100%;accent-color:#116a65;cursor:pointer}
+#jump{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 18px}
+#jump button{font-size:14px;padding:5px 10px}
+#inspect{background:#113e3e;color:white;padding:20px 22px;border-radius:5px}
+#inspect p{color:#e1efeb;font-size:15px}
+#inspect small{color:#a8ded1}
+#inspect h2{margin:5px 0 8px}
+#path{position:relative;height:96px;margin:0 18px}
+#path i{position:absolute;top:44px;height:5px;background:#8edecb}
+#path i.bad{background:repeating-linear-gradient(90deg,#ff9770 0 7px,transparent 7px 11px)}
+#path span{position:absolute;transform:translateX(-50%);font:13px monospace;text-align:center;top:5px;white-space:nowrap}
+#path span:after{content:"";display:block;margin:5px auto;width:10px;height:10px;border:2px solid white;border-radius:100%;background:#116a65}
+#path span.closed:after{background:#c74a19;border-radius:0}
+#path em{position:absolute;top:60px;transform:translateX(-50%);font:bold 14px monospace}
+#result{font:normal 38px Georgia;letter-spacing:-.05em}
+#list button{width:100%;display:grid;grid-template-columns:108px 1fr 64px;align-items:center;gap:10px;font-size:14px;padding:6px 5px;border:0;border-bottom:1px solid #d7d8cc;text-align:left;border-radius:0}
+#list button[aria-pressed=true]{background:#e2ece5;color:inherit;box-shadow:inset 3px 0 #116a65}
+#list b{text-align:right;font: bold 14px monospace}
+.track{background:#e8e5db;position:relative;height:9px}
+.track i{display:block;height:100%;background:#10776b;transition:width .24s}
+.track i.over{background:#bf4a25}
+.track em{position:absolute;top:-4px;bottom:-4px;border-left:2px solid #162b2d}
+.legend{font-size:13px;margin:4px 0 8px}
+table{width:100%;text-align:right;border-collapse:collapse;margin:10px 0}
+td,th{border-bottom:1px solid #c4ccc4;padding:6px 3px}
+td:first-child,th:first-child{text-align:left}
+.win{background:#c8eadb;font-weight:bold}
+article{border-top:1px solid;margin-top:22px;padding-top:15px}
+article p,details{font-size:15px}summary{cursor:pointer;font-weight:bold}details{margin-top:18px}details p{margin-top:10px}
+@media(max-width:800px){.grid{display:block}section+section{margin-top:20px}header,small,th{font-size:10px}#inspect{padding:14px}#path span{font-size:11px;top:9px}button,select{padding:7px 9px}#jump button{padding:6px}#list button{padding:10px 6px}.spread{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:480px){#path.compact span:first-of-type,#path.compact span:last-of-type{font-size:0;top:36px}#path.compact span:first-of-type:after,#path.compact span:last-of-type:after{margin-top:0}}
+</style>
+<main>
+<header><span>Public access study &nbsp; / &nbsp; 01</span><span>Fictional town · 12 walks</span></header>
+<h1>One More Door</h1>
+<p>You can fund one public restroom. Which building puts more round trips within reach?</p>
+<nav><div id="sites" role="group" aria-label="Fund a restroom"><button>Neither</button> <button>Library</button> <button>Station</button></div>
+<label>Max gap between restrooms <select id="limit"></select></label></nav>
+<div class="grid">
+<section>
+<div class="line"><label for="start">Leave home at</label><output id="clock"></output></div>
+<input id="start" type="range" min="720" max="1110" value="1053">
+<div id="jump"><button data-t="720">Noon</button><button data-t="1053">5:33 PM</button><button data-t="1054">5:34 PM</button><button data-t="1080">6 PM</button></div>
+<div id="inspect" aria-live="polite"><small id="route"></small><h2 id="verdict"></h2><div id="path" aria-hidden="true"></div><p id="why"></p></div>
+<article>
+<h2>Which door wins?</h2>
+<p>Compare fixed departures at noon and 6 PM.</p>
+<table><thead><tr><th>Site</th><th>Noon</th><th>6 PM</th><th>Total /24</th><th>Lower /12</th></tr></thead><tbody id="table"></tbody></table>
+<p id="choice"></p>
+</article>
+</section>
+<section>
+<div class="spread"><h2>Longest gaps</h2><span id="result" aria-live="polite"></span></div>
+<p class="legend">Select any walk. The black line marks your limit in minutes.</p>
+<div id="list"></div>
+<details open><summary>How the walk works</summary><p>Each walk starts and ends at home, with a restroom available there. Walk straight back at the destination. Only the funded site can provide a stop along the way. The library closes at 6 PM sharp (closed at 6:00). The station stays open.</p><p>All times are PM. No queues, detours or time inside. The gap is a personal preference. This example uses invented routes and hours.</p></details>
+</section></div></main>
+<script>// Each row is an out-and-back walk. Times are minutes from home to turnaround,
+// library and station. Null means that the building isn't on the route.
+const routes=[
+ ['Market',18,10,null],['Post office',16,9,5],['Bakery',14,7,null],
+ ['College',19,12,null],['Town hall',20,13,4],['Florist',15,8,null],
+ ['Sports field',17,11,null],['Harbor',17,null,10],['Music school',20,6,13],
+ ['Park',7,null,null],['Cafe',6,null,null],['Hilltop',23,7,6]]
+const sites=['Neither','Library','Station']
+function trip([name,length,library,station],site,start,limit){
+ const x=[null,library,station][site]
+ const visits=x===null?[]:[x,2*length-x].map(t=>({t,open:site===2||start+t<1080}))
+ const points=[0,...visits.filter(v=>v.open).map(v=>v.t),2*length]
+ const gaps=points.slice(1).map((t,i)=>t-points[i])
+ const gap=Math.max(...gaps)
+ return {name,length,visits,points,gaps,gap,ok:gap<=limit}
+}
+function report(site,start,limit){
+ const trips=routes.map(r=>trip(r,site,start,limit))
+ return {trips,count:trips.filter(t=>t.ok).length}
+}
+function compare(limit){
+ return sites.map((name,i)=>{
+ const [day,eve]=[720,1080].map(s=>report(i,s,limit).count)
+ return {name,day,eve,total:day+eve,floor:Math.min(day,eve)}
+ })
+}
+if(typeof module!=='undefined')module.exports={routes,trip,report,compare}
+</script><script>const $=id=>document.getElementById(id)
+const clock=t=>(Math.floor(t/60)%12||12)+':'+String(t%60).padStart(2,'0')
+let site=1,index=0
+for(let i=10;i<=24;i++)$('limit').add(new Option(i+' min',i,false,i===16))
+const buttons=[...$('sites').children]
+buttons.forEach((b,i)=>b.onclick=()=>{site=i;render()})
+for(const b of $('jump').children)b.onclick=()=>{$('start').value=b.dataset.t;render()}
+$('limit').onchange=$('start').oninput=render
+routes.forEach(([name],i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span>'+name+'</span><span class="track"><i></i><em></em></span><b></b>'
+ b.onclick=()=>{index=i;render()}
+ $('list').append(b)
+})
+function render(){
+ const s=+$('start').value,l=+$('limit').value
+ const {trips,count}=report(site,s,l)
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===site))
+ $('clock').textContent=clock(s)+' PM'
+ $('start').setAttribute('aria-valuetext',clock(s)+' PM')
+ $('result').textContent=count+'/12 fit'
+ trips.forEach((t,i)=>{
+ const b=$('list').children[i]
+ b.setAttribute('aria-pressed',i===index)
+ b.querySelector('i').style.width=t.gap/46*100+'%'
+ b.querySelector('i').className=t.ok?'':'over'
+ b.querySelector('em').style.left=l/46*100+'%'
+ b.querySelector('b').textContent=(t.ok?'Fit ':'Over ')+t.gap
+ })
+ const a=trips[index],end=a.length*2,pos=t=>100*t/end+'%'
+ $('route').textContent=a.name+' · '+end+' min round trip'
+ $('verdict').textContent=(a.ok?'Within limit':'Over limit')+' · '+a.gap+' min gap'
+ const events=[{t:0,label:'Home'},...a.visits.map(v=>({...v,label:v.open?'Open':'Closed'})),{t:end,label:'Home'}]
+ $('path').className=a.visits.length&&a.visits[0].t/end<0.2?'compact':''
+ $('path').innerHTML=a.gaps.map((g,i)=>{
+ const p=a.points[i]
+ return '<i class="'+(g>l?'bad':'')+'" style="left:'+pos(p)+';width:'+pos(g)+'"></i><em style="left:'+pos(p+g/2)+'">'+g+'m</em>'
+ }).join('')+events.map(e=>'<span class="'+(e.open===false?'closed':'')+'" style="left:'+pos(e.t)+'">'+e.label+'<br>'+clock(s+e.t)+'</span>').join('')
+ $('why').textContent=(a.visits.length?sites[site]+' is '+a.visits.map(v=>(v.open?'open':'closed')+' at '+clock(s+v.t)).join(' and ')+'. ':'No funded restroom on this route. ')+'Home at '+clock(s+end)+'.'
+ const data=compare(l)
+ function best(k){return Math.max(...data.map(r=>r[k]))}
+ function winners(k){return data.filter(r=>r[k]===best(k)).map(r=>r.name).join(' / ')}
+ $('table').innerHTML=data.map(r=>'<tr><th scope="row">'+r.name+'</th><td>'+r.day+'/12</td><td>'+r.eve+'/12</td>'+['total','floor'].map(k=>'<td class="'+(r[k]===best(k)?'win':'')+'">'+r[k]+'</td>').join('')+'</tr>').join('')
+ $('choice').textContent='Most trips across both times — '+winners('total')+'. Best result in the weaker time slot — '+winners('floor')+'.'
+}
+render()
+
+</script></html>
+
+
